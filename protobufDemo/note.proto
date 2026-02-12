@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+message Person {
+  string name = 1;
+  int32 age = 2;
+}
+
+// services mean what all methods does this rpc support
+// message means the data structure/ input output types
+// all methods should have input and output types in message format
+
+// But the implementation of these methods will be in some other language like go, java, python etc
+// This is just the definition of the methods and their input output types
+// This is similar to interface in OOP languages
+// rpc doenot allow method implementation
+
+// But protobuf has nothing to do with service
+// It only cares about serialosatio/ desrialisation or encoding/ decoding of data structures
+service PersonService {
+  rpc AddPerson(Person) returns (Person);
+  rpc GetPersonByName(GetPersonByName) returns (Person);
+}
+
+message GetPersonByName {
+  string name = 1;
+}
